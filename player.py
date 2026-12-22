@@ -1,6 +1,6 @@
 import math
 import pygame
-from setting import PLAYER_SPEED, PLAYER_RADIUS
+from settings import PLAYER_SPEED, PLAYER_RADIUS
 from map_data import is_wall
 
 class Player:
