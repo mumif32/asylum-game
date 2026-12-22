@@ -10,7 +10,7 @@ class Player:
         self.speed = PLAYER_SPEED
         self.radius = PLAYER_RADIUS
 
-    def update(self, key, dt):
+    def update(self, keys, dt):
         dx = 0
         dy = 0
         if keys[pygame.K_a] or keys[pygame.K_LEFT]: dx -= 1
