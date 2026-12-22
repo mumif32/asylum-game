@@ -1,6 +1,6 @@
 import random
 import math
-from map_data import TILE
+from map_data import TILE, MAP
 
 class Key:
     def __init__(self, x, y):
