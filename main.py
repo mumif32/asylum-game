@@ -18,11 +18,10 @@ keys_list = spawn_keys(REQUIRED_KEYS, ROOMS)
 state = "PLAYING"
 
 def reset_game():
-  global player, enemy, leys_list, state
-  player = Player(100, 100)
+  player = Player(*PLAYER_START)
   enemy = Enemy(*ENEMY_PATH[0])
   keys_list = spawn_keys(REQUIRED_KEYS, ROOMS)
-  state = "PLAYING"
+  return player, enemy, keys_list, "PLAYING"
 
 running = True
 while running:
