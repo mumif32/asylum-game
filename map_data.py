@@ -27,17 +27,27 @@ ROOMS = [
     (26, 8, 29, 9),
 ]
 
-ENEMY_PATH_TILES = [
-    (2, 5),
-    (37, 5),
+PLAYER_START = (7 * TILE + TILE // 2, 16 * TILE + TILE // 2)
+
+
+ENEMY_PATH = [
+    (TILE + 16, 10 * TILE + 16),
+    (46 * TILE + 16 , 10 * TILE + 16),
 ]
 
-ENEMY_PATH = [(tx * TILE + TILE // 2, ty * TILE + TILE // 2) for tx, ty in ENEMY_PATH_TILES]
+EXIT_POS = (46 * TILE + TILE // 2, 9 * TILE + TILE // 2)
+
+
+def _is_wall_tile(tx, ty):
+    if ty < 0 or ty >= len(MAP):
+        return True
+    if tx < 0 or tx >= len(MAP[0]):
+        return True
+    return MAP[ty][tx] == "#"
+
+
 
 def is_wall(px, py):
-    """Проверяет, стена ли в точке (px, py)."""
-    tx = int(px) // TILE
-    ty = int(py) // TILE
-    if ty < 0 or ty >= len(MAP) or tx < 0 or tx >= len(MAP[0]):
-        return True
-    return MAP[ty] [tx] == "#"
+    tx = int(px // TILE)
+    ty = int(py // TILE)
+    return _is_wall_tile(tx, ty)
