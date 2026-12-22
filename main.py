@@ -31,7 +31,7 @@ def main():
       if event.type == pygame.QUIT:
         running = False
       elif event.type == pygame.KEYDOWN:
-        if event.key === pygame.K_r and state in ("GAME_OVER", "WIN"):
+        if event.key == pygame.K_r and state in ("GAME_OVER", "WIN"):
           player, enemy, keys_list, state = reset_game()
         elif event.key == pugame.K_ESCAPE:
           running = False
