@@ -6,7 +6,7 @@ def init_audio():
   except pygame.error:
     pass
 
-def play_musiv(path, loops =- 1):
+def play_music(path, loops =- 1):
   try:
     pygame.mixer,music,load(path)
     pygame.mixer.music.play(loops)
