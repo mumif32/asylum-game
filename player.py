@@ -1,10 +1,38 @@
+import math
+import pygame
+from setting import PLAYER_SPEED, PLAYER_RADIUS
+from map_data import is_wall
+
 class Player:
-  def __init__(self, x, y):
-    self.x = x
-    self.y = y
-    self.speed = 200
-    self.radius = 12
-  def update(self, keys, dt):
-    pass
-  def try_move(self, dx, dy):
-    pass
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.speed = PLAYER_SPEED
+        self.radius = PLAYER_RADIUS
+
+    def update(self, key, dt):
+        dx = 0
+        dy = 0
+        if keys[pygame.K_a] or keys[pygame.K_LEFT]: dx -= 1
+        if keys[pygame.K_d] or keys[pygame.K_RIGHT]: dx += 1
+        if keys[pygame.K_w] or keys[pygame.K_UP]: dy -= 1
+        if keys[pygame.K_s] or keys[pygame.K_DOWN]: dy += 1
+
+
+        lenght = math.hypot(dx, dy)
+        if lenght > 0:
+            dx /= lenght
+            dy /= lenght
+            self.try_move(dx * self.speed * dt, dy * self.speed * dt)
+
+    def try_move(self, dx, dy):
+        nx = self.x + dx
+        if not is_wall(nx - self.radius, self.y) and not is_wall(nx + self.radius, self.y):
+            self.x = nx
+
+        ny = self.y + dy
+        if not is_wall(self.x, ny - self.radius) and not is_wall(self.x, ny + self.radius):
+            self.y = ny
+
+    def at_exit(self, exit_pos):
+        return math.hypot(self.x - exit_pos[0], self.y - exit_pos[1]) < self.radius + 24
