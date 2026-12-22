@@ -3,14 +3,14 @@ from settings import WIDTH, HEIGHT, FPS, ENEMY_INTERVAL, REQUIRED_KEYS
 from map_data import MAP, ROOMS, ENEMY_PATH
 from player import Player
 from enemy import Enemy
-from items import spawn_key
+from items import spawn_keys
 import render
 import audio
 
 def reset_game():
   player = Player(*PLAYER_START)
   enemy = Enemy(*ENEMY_PATH[0])
-  keys_list = spawn_key(REQUIRED_KEYS, ROOMS)
+  keys_list = spawn_keys(REQUIRED_KEYS, ROOMS)
   return player, enemy, keys_list, "PLAYING"
 
 def main():
