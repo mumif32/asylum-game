@@ -65,7 +65,7 @@ def draw_overlay(screen, title, subtitle):
     t1 = font_big.render(title, True, (255, 255, 255))
     t2 = font_small.render(subtitle, True, (220, 220, 220))
 
-    screen.blit(t1, (screen.get.width() // 2 - t1.get_width() // 2,
+    screen.blit(t1, (screen.get_width() // 2 - t1.get_width() // 2,
                      screen.get_height() // 2 - 50))
     screen.blit(t2, (screen.get_width() // 2 - t2.get_width() // 2,
                      screen.get_height() // 2 + 20))
