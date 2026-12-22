@@ -23,10 +23,10 @@ class Player:
             dy += 1
 
 
-        lenght = math.hypot(dx, dy)
+        length = math.hypot(dx, dy)
         if lenght > 0:
-            dx /= lenght
-            dy /= lenght
+            dx /= length
+            dy /= length
             self.try_move(dx * self.speed * dt, dy * self.speed * dt)
 
     def try_move(self, dx, dy):
