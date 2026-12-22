@@ -71,9 +71,9 @@ def main():
         render.draw_hud(screen, collected, len(keys_list))
 
         if state == "GAME_OVER":
-            render.draw_overlay(screen, "Ты умер", "Нажми R для рестарта")
+            render.draw_overlay(screen, "Тебя могнули :(", "Нажми R для рестарта")
         elif state == "WIN":
-            render.draw_overlay(screen, "Победа!", "Нажми R для рестарта")
+            render.draw_overlay(screen, "Баронэсса Де Синяк Победа!", "Нажми R для рестарта")
 
         pygame.display.flip()
 
