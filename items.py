@@ -14,7 +14,7 @@ class Key:
             if math.hypot(self.x - player.x, self.y - player.y) < self.radius + player.radius:
                 self.collected = True
 
-    def spawn_key(n, rooms):
+    def spawn_keys(n, rooms):
         keys = []
         used = set()
         attempts = 0
