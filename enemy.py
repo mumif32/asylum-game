@@ -1,4 +1,3 @@
-# enemy.py
 import math
 from settings import ENEMY_SPEED, ENEMY_INTERVAL, ENEMY_RADIUS
 from map_data import ENEMY_PATH, is_wall
