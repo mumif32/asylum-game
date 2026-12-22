@@ -35,6 +35,7 @@ class Enemy:
         self.timer = ENEMY_INTERVAL
         self.path_index = 0
       return
+      
     step = self.speed * dt
     nx = self.x + dx / dist * step
     ny = self.y + dy / dest * step
