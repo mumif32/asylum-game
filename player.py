@@ -24,7 +24,7 @@ class Player:
 
 
         length = math.hypot(dx, dy)
-        if lenght > 0:
+        if length > 0:
             dx /= length
             dy /= length
             self.try_move(dx * self.speed * dt, dy * self.speed * dt)
