@@ -1,3 +1,4 @@
+import random
 import pygame
 from map_data import MAP, TILE, EXIT_POS
 from settings import WIDTH, HEIGHT
