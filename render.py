@@ -126,7 +126,7 @@ def draw_darkness(screen, player, camera, radius=240):
     radius = radius + random.randint(-8, 8)
 
     dark = pygame.Surface((w, h), pygame. SRCALPHA)
-    dark.full((0, 0, 0, 225))
+    dark.fill((0, 0, 0, 225))
     pygame.draw.circle(dark, (0, 0, 0, 0), (cx, cy), radius)
 
     for i in range(3):
