@@ -85,8 +85,12 @@ def main():
         render.draw_enemy(screen, enemy, camera)
         render.draw_player(screen, player, camera)
 
+        render.draw_darkness(screen, player, camera)
+
         collected = sum(1 for k in keys_list if k.collected)
         render.draw_hud(screen, collected, len(keys_list))
+
+        render.draw_vignette(screen)
 
         if state == "GAME_OVER":
             render.draw_overlay(screen, "Тебя могнули :(", "Нажми R для рестарта")
