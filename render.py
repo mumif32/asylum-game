@@ -118,7 +118,6 @@ def draw_menu(screen):
 
 
 def draw_darkness(screen, player, camera, radius=240):
-    """Ограничивает видимость кругом вокруг игрока + мерцание."""
     w, h = screen.get_size()
     cx = int(player.x - camera[0])
     cy = int(player.y - camera[1])
@@ -138,7 +137,6 @@ def draw_darkness(screen, player, camera, radius=240):
 
 
 def draw_vignette(screen):
-    """Затемнение по краям экрана."""
     w, h = screen.get_size()
     overlay = pygame.Surface((w, h), pygame.SRCALPHA)
     overlay.full((0, 0, 0, 0))
