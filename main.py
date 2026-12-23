@@ -41,7 +41,7 @@ def main():
                     if rect_play.collidepoint(event.pos):
                         player, enemy, keys_list, state = reset_game()
                     elif rect_quit.collidepoint(event.pos):
-                        running False
+                        running = False
                 
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r and state in ("GAME_OVER", "WIN"):
