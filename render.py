@@ -69,3 +69,39 @@ def draw_overlay(screen, title, subtitle):
                      screen.get_height() // 2 - 50))
     screen.blit(t2, (screen.get_width() // 2 - t2.get_width() // 2,
                      screen.get_height() // 2 + 20))
+
+def draw_button(screen, text, center, size=(260, 56)):
+    rect = pygame.Rect(0, 0, size[0], size[1])
+    rect.center = center
+
+    mouse = pygame.mouse.get_pos()
+    hovered = rect.collidepoint(mouse)
+
+    bg = (90, 90, 130) if hovered else (50, 50, 75)
+    border = (200, 200, 240) if hovered else (120, 120, 150)
+
+    pygame.draw.rect(screen, bg, rect, border_radius=10)
+    pygame.draw.rect(screen, border, rect, 2, border_radius=10)
+
+    font = pygame.font.SysFont(None, 34)
+    t = font.render(text, True, (240, 240, 240))
+    screen.blit(t, (rect.centerx - t.get_width() // 2,
+                    rect.centery - t.get_height() // 2))
+    return rect
+
+def draw_menu(screen):
+    screen.fill((10, 10, 18))
+
+    font_title = pygame.font.SysFont(None, 72)
+    font_sub = pygame.font.SysFont(None, 28)
+
+    title = font_title.render("ПОБЕГ ИЗ ПАЛАТЫ", True, (230, 230, 240))
+    screen.blit(title, (WIDTH // 2 - title.get_width() // 2, 140))
+
+    sub = font_sub.render("Собери ключи и найди выход", True, (150, 150, 170))
+    screen.blit(sub, (WIDTH // 2 - sub.get_width() // 2, 220))
+
+    rect_play = draw_button(screen, "Играть", (WIDTH // 2, HEIGHT // 2))
+    rect_quit = draw_button(screen, "Выйти", (WIDTH // 2, HEIGHT // 2 + 80))
+
+    return rect_play, rect_quit
