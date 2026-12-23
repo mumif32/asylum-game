@@ -1,7 +1,11 @@
+import sys
 import os
 import pygame
 
-BASE = os.path.dirname(__file__)
+if getattr(sys, 'frozen', False):
+  BASE = sys._MEIPASS
+else:
+  BASE = os.path.dirname(os.path.abspath(__file__))
 
 key_sound = None
 
