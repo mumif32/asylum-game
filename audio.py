@@ -1,10 +1,21 @@
+import os
 import pygame
 
+BASE = os.path.dirname(__file__)
+
+key_sound = None
+
 def init_audio():
+  global key_sound
   try:
     pygame.mixer.init()
+    key_sound = pygame.mixer.Sound(os.path.join(BASE, "assets", "key.wav"))
   except pygame.error:
-    pass
+    key_sound = None
+
+def play_key():
+  if key_sound:
+    key_sound.play()
 
 def play_music(path, loops =- 1):
   try:
