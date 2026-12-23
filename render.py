@@ -1,5 +1,6 @@
 import pygame
 from map_data import MAP, TILE, EXIT_POS
+from settings import WIDTH, HEIGHT
 
 COLOR_WALL = (85, 85, 95)
 COLOR_FLOOR = (28, 28, 32)
