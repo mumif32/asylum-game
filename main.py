@@ -47,7 +47,7 @@ def main():
                 if event.key == pygame.K_r and state in ("GAME_OVER", "WIN"):
                     player, enemy, keys_list, state = reset_game()
                 elif event.key == pygame.K_ESCAPE:
-                    if state == "PLAYING":
+                    if state in ("PLAYING", "GAME_OVER", "WIN"):
                         state = "MENU"
                     else:
                         running = False
