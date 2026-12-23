@@ -25,6 +25,7 @@ def main():
     audio.play_music("assets/music.ogg")
 
     player, enemy, keys_list, state = reset_game()
+    state = "MENU"
     running = True
 
     while running:
@@ -33,11 +34,25 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+                
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if state == "MENU":
+                    rect_play, rect_quit = render.draw_menu(screen)
+                    if rect_play.collidepoint(event.pos):
+                        player, enemy, keys_list, state = reset_game()
+                    elif rect_quit.collidepoint(event.pos):
+                        running False
+                
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r and state in ("GAME_OVER", "WIN"):
                     player, enemy, keys_list, state = reset_game()
                 elif event.key == pygame.K_ESCAPE:
                     running = False
+                    
+        if state == "MENU":
+            render.draw_menu(screen)
+            pygame.display.flip()
+            continue
 
         if state == "PLAYING":
             keys = pygame.key.get_pressed()
