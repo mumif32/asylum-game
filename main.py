@@ -22,7 +22,7 @@ def main():
     clock = pygame.time.Clock()
 
     audio.init_audio()
-    audio.play_music("assets/music.ogg")
+    audio.play_music("assets/music.wav")
 
     player, enemy, keys_list, state = reset_game()
     state = "MENU"
