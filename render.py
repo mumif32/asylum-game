@@ -140,7 +140,7 @@ def draw_darkness(screen, player, camera, radius=240):
 def draw_vignette(screen):
     w, h = screen.get_size()
     overlay = pygame.Surface((w, h), pygame.SRCALPHA)
-    overlay.full((0, 0, 0, 0))
+    overlay.fill((0, 0, 0, 0))
     steps = 10
     for i in range(steps):
         alpha = int(130 * (i / steps) ** 1.4)
