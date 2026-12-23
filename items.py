@@ -1,6 +1,7 @@
 import random
 import math
 from map_data import TILE, MAP
+import audio
 
 class Key:
     def __init__(self, x, y):
@@ -13,6 +14,7 @@ class Key:
         if not self.collected:
             if math.hypot(self.x - player.x, self.y - player.y) < self.radius + player.radius:
                 self.collected = True
+                audio.play_key()
 
 def spawn_keys(n, rooms):
     keys = []
